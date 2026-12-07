@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Digital Queue Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">QueueManager</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="#live">Live Queue</a>
+      <a href="/admin">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="left card">
+      <h2 class="title">Get Your Token</h2>
+      <form id="tokenForm" class="form">
+        <label>Name (optional)
+          <input type="text" name="name" id="name" placeholder="Your name" maxlength="50">
+        </label>
+
+        <label>Mobile (optional)
+          <input type="tel" name="mobile" id="mobile" placeholder="Phone number">
+        </label>
+
+        <label>Service Type
+          <select id="category" name="category">
+            <option value="general">General (G)</option>
+            <option value="lab">Lab (L)</option>
+            <option value="emergency">Emergency (E)</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn primary">Generate Token</button>
+      </form>
+
+      <div id="result" class="result hidden">
+        <h3>Your Token</h3>
+        <div id="tokenNumber" class="tokenBig"></div>
+        <p id="smallInfo"></p>
+        <button id="printBtn" class="btn">Print / Save</button>
+      </div>
+    </section>
+
+    <aside class="right card" id="live">
+      <h2 class="title">Live Queue</h2>
+      <div class="stats" id="stats">
+        <div>Total today: <span id="statTotal">0</span></div>
+        <div>Waiting: <span id="statWaiting">0</span></div>
+        <div>Served: <span id="statServed">0</span></div>
+      </div>
+
+      <div class="queueList" id="queueList">
+        <!-- tokens will appear here -->
+      </div>
+
+      <div class="queueActions">
+        <button id="refreshBtn" class="btn">Refresh</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <small>Digital Queue Manager • built with ❤</small>
+  </footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

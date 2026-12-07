@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin - Queue Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">QueueManager - Admin</div>
+    <nav>
+      <a href="/">Public</a>
+      <a href="/logout">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container admin">
+    <% if (showLogin) { %>
+      <section class="card center">
+        <h2>Admin Login</h2>
+        <% if (loginError) { %>
+          <div class="error"><%= loginError %></div>
+        <% } %>
+        <form method="post" class="form small">
+          <label>Username
+            <input name="username" required>
+          </label>
+          <label>Password
+            <input type="password" name="password" required>
+          </label>
+          <button class="btn primary" type="submit">Login</button>
+        </form>
+      </section>
+    <% } else { %>
+      <section class="card adminPanel">
+        <div class="adminHeader">
+          <h2>Dashboard</h2>
+          <div>
+            <label>Counter name/number
+              <input id="counterInput" placeholder="e.g., Counter 1">
+            </label>
+            <button id="serveNextBtn" class="btn">Serve Next</button>
+          </div>
+        </div>
+
+        <div class="stats" id="adminStats">
+          <div>Total today: <b id="aTotal">0</b></div>
+          <div>Waiting: <b id="aWaiting">0</b></div>
+          <div>Served: <b id="aServed">0</b></div>
+        </div>
+
+        <h3>Waiting Tokens</h3>
+        <div id="waitingTable" class="table"></div>
+
+        <h3>All tokens today</h3>
+        <div id="allTable" class="table"></div>
+      </section>
+
+      <script src="/static/js/admin.js"></script>
+    <% } %>
+  </main>
+
+  <footer class="footer"><small>Admin • Manage tokens</small></footer>
+</body>
+</html>

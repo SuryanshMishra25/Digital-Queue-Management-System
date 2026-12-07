@@ -1,0 +1,19 @@
+{
+  "name": "digital-queue-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Digital Queue Manager with an Express and SQLite backend",
+  "main": "script.js",
+  "scripts": {
+    "start": "node script.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "all": "^0.0.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2"
+  }
+}
